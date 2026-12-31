@@ -1,7 +1,5 @@
+// M. Usman (26-CS-211)
 #pragma once
-// Module 1 - Screen
-// Member 1: M. Usman (26-CS-211)
-// Functions: showMenu, displayCampus
 
 #include <iostream>
 #include <string>
@@ -13,26 +11,22 @@ const int COLS = 6;
 const int MAX_MOVES = 18;
 const int TOTAL_ITEMS = 5;
 
-// One treasure on the campus
 struct Treasure {
-    char symbol;   // letter shown on the map
-    int points;    // points for this treasure
-    int row;       // row on the map
-    int col;       // column on the map
-    bool found;    // true if the player collected it
+    char symbol;
+    int points;
+    int row;
+    int col;
+    bool found;
 };
 
-// The player
 struct Player {
-    int row;            // current row
-    int col;            // current column
-    int score;          // total points
-    int movesUsed;      // moves used so far
-    int itemsCollected; // treasures collected so far
+    int row;
+    int col;
+    int score;
+    int movesUsed;
+    int itemsCollected;
 };
 
-// Show the main menu and return the choice (1-4)
-// A wrong choice shows an invalid message and asks again.
 int showMenu() {
     int choice = 0;
     while (true) {
@@ -43,10 +37,10 @@ int showMenu() {
         cout << "4. Exit\n";
         cout << "Enter your choice (1-4): ";
         if (!(cin >> choice)) {
-            // input ended or was not a number
+
             cin.clear();
             string bad;
-            cin >> bad; // throw away the bad input
+            cin >> bad;
             if (cin.eof()) {
                 return 4;
             }
@@ -60,7 +54,6 @@ int showMenu() {
     }
 }
 
-// Show the 6x6 campus map, score and moves left
 void displayCampus(char campus[ROWS][COLS], Player p) {
     cout << "\nScore: " << p.score;
     cout << "   Moves left: " << (MAX_MOVES - p.movesUsed);

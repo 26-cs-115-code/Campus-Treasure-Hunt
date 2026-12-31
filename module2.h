@@ -1,12 +1,8 @@
+// Azmat Ali Khan (26-CS-059)
 #pragma once
-// Module 2 - Player and turns
-// Member 2: Azmat Ali Khan (26-CS-059)
-// Function: movePlayer
 
 #include "module1.h"
 
-// Move the player with W (up), A (left), S (down), D (right)
-// A move outside the campus is not allowed and does not count.
 void movePlayer(Player &p, char move) {
     int newRow = p.row;
     int newCol = p.col;

@@ -1,13 +1,9 @@
+// Zulqarnain Ahmed (26-CS-115)
 #pragma once
-// Module 4 - Score and files
-// Member 4: Zulqarnain Ahmed (26-CS-115)
-// Functions: collectItem, saveBestScore, loadBestScores
 
 #include "module1.h"
 #include <fstream>
 
-// Collect the treasure on the player's cell and add its points
-// score is a pointer to the player's score
 void collectItem(Player &p, char campus[ROWS][COLS], Treasure treasures[TOTAL_ITEMS], int *score) {
     char cell = campus[p.row][p.col];
     for (int i = 0; i < TOTAL_ITEMS; i++) {
@@ -16,14 +12,13 @@ void collectItem(Player &p, char campus[ROWS][COLS], Treasure treasures[TOTAL_IT
             *score = *score + treasures[i].points;
             p.score = *score;
             p.itemsCollected++;
-            campus[p.row][p.col] = '.'; // collected cell becomes empty
+            campus[p.row][p.col] = '.';
             cout << "You found a treasure! +" << treasures[i].points << " points.\n";
             return;
         }
     }
 }
 
-// Save the player's best score in bestScores.txt
 void saveBestScore(string name, Player p) {
     ofstream file("bestScores.txt", ios::app);
     if (!file) {
@@ -35,7 +30,6 @@ void saveBestScore(string name, Player p) {
     cout << "Score saved!\n";
 }
 
-// Read and show all best scores from bestScores.txt
 void loadBestScores() {
     ifstream file("bestScores.txt");
     if (!file) {
